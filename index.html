@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NIVELLE — Brand Manual v1.0</title>
+<meta name="description" content="NIVELLE brand manual — strategic foundation, execution playbooks, and Claude Design mega-prompt." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --copper: #B87333;
+  --copper-deep: #8C5524;
+  --steel: #8C8C8C;
+  --steel-soft: #C9C5BE;
+  --ink: #1A1A1A;
+  --parchment: #EFE7DA;
+  --parchment-deep: #E3DAC8;
+  --ember: #D9622D;
+  --serif: 'Cormorant Garamond', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Top nav ---------- */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(239, 231, 218, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(140, 140, 140, 0.18);
+}
+.topnav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brandmark {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brandmark .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--copper);
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-left: 6px;
+  margin-bottom: 4px;
+}
+.topnav-meta {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.topnav-meta a {
+  color: var(--ink);
+  text-decoration: none;
+  margin-left: 18px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.topnav-meta a:hover { border-bottom-color: var(--copper); }
+
+/* ---------- Layout ---------- */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 28px 120px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 56px;
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding: 32px 22px 80px; }
+  .toc { display: none; }
+}
+
+.toc {
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  font-size: 13px;
+  border-left: 1px solid rgba(140, 140, 140, 0.25);
+  padding: 4px 0 4px 16px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+.toc h4 {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--steel);
+  margin: 0 0 14px 0;
+}
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin-bottom: 8px; line-height: 1.4; }
+.toc a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--copper); border-bottom-color: var(--copper); }
+
+.content { min-width: 0; }
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 60px 0 56px;
+  border-bottom: 1px solid rgba(140, 140, 140, 0.25);
+  margin-bottom: 56px;
+}
+.hero .label {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 24px;
+}
+.hero .wordmark {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(64px, 9vw, 112px);
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin: 0 0 22px 0;
+  color: var(--ink);
+}
+.hero .wordmark .accent {
+  color: var(--copper);
+  font-style: italic;
+  font-weight: 400;
+}
+.hero .tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--ink);
+  margin: 0 0 36px;
+  line-height: 1.3;
+}
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px 36px;
+  font-size: 14px;
+  margin-top: 30px;
+}
+.hero-meta dt {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 4px;
+}
+.hero-meta dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Hallmark Frame ---------- */
+.hallmark {
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  padding: 32px 36px;
+  background: var(--parchment);
+  margin: 44px 0;
+}
+.hallmark.copper {
+  border-color: var(--copper);
+  outline-color: var(--copper);
+}
+.hallmark .micro {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 10px;
+  font-family: var(--mono);
+}
+.hallmark blockquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- Section ---------- */
+section { margin-bottom: 80px; scroll-margin-top: 80px; }
+section h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(32px, 4vw, 48px);
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+section .section-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--copper);
+  margin-bottom: 14px;
+}
+section h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  margin: 36px 0 12px;
+  color: var(--ink);
+}
+section h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin: 28px 0 8px;
+  color: var(--copper);
+}
+section p { margin: 0 0 16px; max-width: 68ch; }
+section ul, section ol { padding-left: 22px; margin: 0 0 18px; max-width: 68ch; }
+section li { margin-bottom: 6px; }
+section strong { color: var(--ink); font-weight: 600; }
+section em { font-style: italic; color: var(--ink); }
+.lead {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.45;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  max-width: 60ch;
+  margin: 0 0 28px;
+}
+hr.rule {
+  border: 0;
+  border-top: 1px solid rgba(140, 140, 140, 0.3);
+  margin: 56px 0;
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 14px;
+}
+table th, table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(140, 140, 140, 0.25);
+  vertical-align: top;
+}
+table th {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--steel);
+  border-bottom: 1px solid var(--ink);
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Palette swatches ---------- */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 24px 0 32px;
+}
+.swatch {
+  border: 1px solid rgba(140, 140, 140, 0.3);
+  background: var(--parchment);
+}
+.swatch .chip {
+  height: 96px;
+  border-bottom: 1px solid rgba(140, 140, 140, 0.3);
+}
+.swatch .info { padding: 10px 12px 12px; font-size: 12px; }
+.swatch .name {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.swatch .role {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--steel);
+  text-transform: uppercase;
+}
+.swatch .hex {
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin: 24px 0 32px;
+}
+.card {
+  border: 1px solid rgba(140, 140, 140, 0.3);
+  background: var(--parchment);
+  padding: 24px;
+}
+.card .cardtag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--copper);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card h4 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.card p { font-size: 14px; line-height: 1.6; margin: 0 0 10px; }
+
+/* ---------- Pillar list ---------- */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 22px 0 28px;
+}
+.pillar {
+  padding: 22px 22px;
+  border: 1px solid rgba(140, 140, 140, 0.3);
+  background: var(--parchment);
+  position: relative;
+}
+.pillar .num {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 36px;
+  color: var(--copper);
+  line-height: 1;
+}
+.pillar .ttl {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  margin: 8px 0 6px;
+}
+.pillar .desc { font-size: 13px; color: var(--ink); line-height: 1.55; }
+
+/* ---------- Provenance banner ---------- */
+.provenance {
+  background: rgba(184, 115, 51, 0.08);
+  border-left: 3px solid var(--copper);
+  padding: 18px 22px;
+  margin: 0 0 40px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.provenance strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 6px;
+}
+
+/* ---------- Voice do/don't pairs ---------- */
+.voice-pairs {
+  border: 1px solid rgba(140, 140, 140, 0.3);
+  margin: 24px 0;
+}
+.voice-pairs .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(140, 140, 140, 0.2);
+}
+.voice-pairs .row:last-child { border-bottom: none; }
+.voice-pairs .cell {
+  padding: 14px 18px;
+  font-size: 14px;
+}
+.voice-pairs .cell:first-child {
+  border-right: 1px solid rgba(140, 140, 140, 0.2);
+  background: rgba(184, 115, 51, 0.04);
+}
+.voice-pairs .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--steel);
+}
+.voice-pairs .yes .label { color: var(--copper); }
+.voice-pairs .no .label { color: var(--steel); }
+
+/* ---------- Mega-prompt section ---------- */
+.megaprompt {
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 48px;
+  margin: 56px 0;
+  border: 4px solid var(--ink);
+  outline: 1px solid var(--copper);
+  outline-offset: 6px;
+}
+.megaprompt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.megaprompt-head .mp-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--copper);
+  text-transform: uppercase;
+}
+.megaprompt-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 500;
+  margin: 6px 0 0;
+  color: var(--parchment);
+}
+.megaprompt-head h2 .accent { color: var(--copper); font-style: italic; }
+.copy-btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--copper);
+  color: var(--ink);
+  border: 0;
+  padding: 14px 22px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.06s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn:hover { background: var(--ember); }
+.copy-btn:active { transform: translateY(1px); }
+.copy-btn.copied { background: #5a7a4f; color: var(--parchment); }
+.copy-btn svg { width: 14px; height: 14px; }
+
+.megaprompt .instructions {
+  font-size: 13px;
+  color: var(--steel-soft);
+  margin: 0 0 22px;
+  line-height: 1.6;
+  max-width: 60ch;
+}
+.megaprompt .instructions code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--copper);
+}
+
+.prompt-box {
+  background: #0d0d0d;
+  border: 1px solid rgba(184, 115, 51, 0.35);
+  padding: 24px;
+  max-height: 540px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--parchment);
+  white-space: pre-wrap;
+  word-break: break-word;
+  scrollbar-color: var(--copper) #0d0d0d;
+}
+.prompt-box::-webkit-scrollbar { width: 10px; }
+.prompt-box::-webkit-scrollbar-track { background: #0d0d0d; }
+.prompt-box::-webkit-scrollbar-thumb { background: var(--copper); }
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 14px 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--copper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid rgba(140, 140, 140, 0.3);
+  padding: 40px 28px;
+  margin-top: 80px;
+  font-size: 13px;
+  color: var(--steel);
+  text-align: center;
+}
+footer .micro {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 6px;
+}
+footer p { margin: 4px 0; }
+
+/* ---------- Utility ---------- */
+.muted { color: var(--steel); }
+.copper { color: var(--copper); }
+.kicker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--copper);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.divider-stamp {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--copper);
+  margin: 56px 0;
+}
+.divider-stamp::before, .divider-stamp::after {
+  content: '——';
+  color: var(--steel);
+  margin: 0 14px;
+}
+
+@media (max-width: 600px) {
+  .megaprompt { padding: 28px 22px; }
+  .prompt-box { padding: 16px; font-size: 11px; }
+  table { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP NAV ================= -->
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#top" class="brandmark">NIVELLE<span class="dot"></span></a>
+    <div class="topnav-meta">
+      <span>Brand Manual · v1.0</span>
+      <a href="#claude-design-prompt">↓ Design Prompt</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= LAYOUT ================= -->
+<div class="layout" id="top">
+
+  <!-- TOC -->
+  <aside class="toc">
+    <h4>Contents</h4>
+    <ol>
+      <li><a href="#hero">Snapshot</a></li>
+      <li><a href="#thesis">Thesis &amp; Positioning</a></li>
+      <li><a href="#audience">Audience</a></li>
+      <li><a href="#dna">Brand DNA</a></li>
+      <li><a href="#verbal">Verbal Identity</a></li>
+      <li><a href="#visual">Visual Identity</a></li>
+      <li><a href="#photo">Photography</a></li>
+      <li><a href="#cx">Customer Experience</a></li>
+      <li><a href="#content">Content &amp; Social</a></li>
+      <li><a href="#media">Media &amp; Advertising</a></li>
+      <li><a href="#creator">Influencer &amp; Creator</a></li>
+      <li><a href="#ugc">UGC &amp; Community</a></li>
+      <li><a href="#web">Website</a></li>
+      <li><a href="#launch">Launch Playbook</a></li>
+      <li><a href="#operating">Operating Contract</a></li>
+      <li><a href="#defense">10-Year Defense</a></li>
+      <li><a href="#claude-design-prompt"><strong>Claude Design Prompt</strong></a></li>
+    </ol>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- ========== HERO ========== -->
+    <header class="hero" id="hero">
+      <div class="label">Egyptian Customized Accessories · Brand Manual v1.0</div>
+      <h1 class="wordmark">NIVE<span class="accent">LL</span>E</h1>
+      <p class="tagline">Built once. Worn forever.</p>
+      <p class="lead">NIVELLE is what happens when a category that's been a hit-and-run gets a real brand. Stainless and copper today. Silver when results earn it.</p>
+      <dl class="hero-meta">
+        <div><dt>Market</dt><dd>Egypt</dd></div>
+        <div><dt>Language</dt><dd>English only</dd></div>
+        <div><dt>Currency</dt><dd>EGP only</dd></div>
+        <div><dt>Average piece</dt><dd>450–600 EGP</dd></div>
+        <div><dt>Mantra</dt><dd><em>Forged. Personal. Permanent.</em></dd></div>
+        <div><dt>Pronunciation</dt><dd>nih-VEL</dd></div>
+      </dl>
+    </header>
+
+    <!-- ========== PROVENANCE ========== -->
+    <div class="provenance">
+      <strong>Provenance</strong>
+      Founder-locked: market, language, currency, materials hero strategy, capital backing, audience price tier, launch shape (3-act, outcome-elastic paid up to 10X), separate-brand structure (alongside justunques, not migration).<br/>
+      Synthesized best-practice (draft-true to thesis, not validated against real evidence): brand name (NIVELLE), audience personas, archetype, voice, taglines, content pillars, visual direction, photography brief, CX details, all execution playbooks. Re-run discovery on real customer evidence before treating as production-locked.
+    </div>
+
+    <!-- ========== THESIS ========== -->
+    <section id="thesis">
+      <span class="section-num">02 ·</span>
+      <h2>Thesis &amp; Positioning</h2>
+
+      <div class="hallmark copper">
+        <div class="micro">— THE "ONLY" STATEMENT —</div>
+        <blockquote>NIVELLE is the only Egyptian customized accessories brand built as a real, branded experience — operator-led, transparently priced, signed by the customer — in a category where everyone else operates as a hit-and-run store.</blockquote>
+      </div>
+
+      <h3>The single flag</h3>
+      <p><strong>Personalization-by-default + real-brand operating discipline.</strong> Every piece is signed by the customer. Every order has a name on it. The brand operates like a brand, not like an IG store. Other differentiators (warranty, refund, support, materials transparency) are <em>reasons-to-believe</em> that prove the primary flag.</p>
+
+      <h3>Brand promise (9 words)</h3>
+      <p class="lead">Every piece, signed by you, made to outlast trends.</p>
+
+      <h3>Three reasons-to-believe</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="cardtag">RTB · 01</div>
+          <h4>Operator-built</h4>
+          <p>Three years and ~18,000 orders/month of operational depth before opening day one. Not a marketing brand pretending to make things — a maker who learned how to brand.</p>
+        </div>
+        <div class="card">
+          <div class="cardtag">RTB · 02</div>
+          <h4>Personalized at scale</h4>
+          <p>Every piece engraved or made-to-order. No upsell. No surcharge. Personalization is the floor, not the upgrade.</p>
+        </div>
+        <div class="card">
+          <div class="cardtag">RTB · 03</div>
+          <h4>Real warranty + same-day refunds</h4>
+          <p>Trust written into the product, not hidden in policy. 1-year manufacturing warranty on every piece. Same-day refunds on quality issues.</p>
+        </div>
+      </div>
+
+      <h3>Whitespace map</h3>
+      <table>
+        <thead><tr><th>Quadrant</th><th>Occupied by</th><th>NIVELLE position</th></tr></thead>
+        <tbody>
+          <tr><td>Silver-luxury heritage</td><td>Azza Fahmy</td><td>Aspirational reference, not direct competition</td></tr>
+          <tr><td>Mass-mall accessories</td><td>H&amp;M, Pandora, Lazord</td><td>Adjacent, not direct</td></tr>
+          <tr><td>Hit-and-run IG copper</td><td>Justunques category</td><td>Anti-reference</td></tr>
+          <tr><td><strong class="copper">Branded · customized · stainless+copper · mid-mass · operator-led</strong></td><td><em>No incumbent</em></td><td><strong>NIVELLE owns this</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== AUDIENCE ========== -->
+    <section id="audience">
+      <span class="section-num">03 ·</span>
+      <h2>Audience</h2>
+      <p class="lead">Mid-mass-aspirational Egyptian, 18–35, urban. Brand-aware but value-conscious. English-comfortable. Mall-shopper register (H&amp;M / Bershka / Stradivarius adjacent), social-media-native, gift-givers, milestone-markers.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="cardtag">PERSONA · 01</div>
+          <h4>Layla, 26 — The Self-Gifter</h4>
+          <p>Marketing assistant in 6th of October. Marks moments with pieces (promotion, breakup, birthday). Trusts micro-creators (30k–200k followers). Buys 4 accessories/year.</p>
+          <p><strong>JTBD:</strong> "Mark a moment in my life with something I'll see on my wrist daily."</p>
+        </div>
+        <div class="card">
+          <div class="cardtag">PERSONA · 02</div>
+          <h4>Omar, 30 — The Anniversary Gifter</h4>
+          <p>Software engineer, Maadi. Buys for partner 1–2× per year. Personalization is the proof of effort. Hates browsing; wants the right answer fast.</p>
+          <p><strong>JTBD:</strong> "Get her something that proves I paid attention, without the embarrassment of 'just another bracelet.'"</p>
+        </div>
+        <div class="card">
+          <div class="cardtag">PERSONA · 03</div>
+          <h4>Yasmine, 22 — The Curator</h4>
+          <p>Communication design student at AUC. Stacks 6+ pieces. TikTok-native. Buys 6–10/year, low-ticket. Treats accessories as outfit signature.</p>
+          <p><strong>JTBD:</strong> "Build my outfit signature — small pieces I add and rotate."</p>
+        </div>
+      </div>
+
+      <h3>Bullseye for launch</h3>
+      <p>Innermost ring: <strong>Layla</strong> (aesthetic anchor, earliest ambassador). Middle ring: <strong>Omar</strong> (gift-giver volume, occasion-driven). Outer ring: <strong>Yasmine</strong> (content amplifier, low-ticket frequency).</p>
+
+      <h3>Universal lexicon</h3>
+      <div class="voice-pairs">
+        <div class="row">
+          <div class="cell yes"><div class="label">Do say</div>signed · forged · made · workshop · engraved · personal · real · honest · built once · outlast · permanent · stainless · copper · in Cairo · ours · yours · everyday · piece · finished · same-day</div>
+          <div class="cell no"><div class="label">Don't say</div>luxury · couture · bespoke · exclusive · queen · princess · she · VIP · limited-edition · drop · collab · ✨ · 💕 · 👑</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== DNA ========== -->
+    <section id="dna">
+      <span class="section-num">04 ·</span>
+      <h2>Brand DNA</h2>
+
+      <h3>Archetype</h3>
+      <p><strong class="copper">Primary: Creator.</strong> Makes real things, treats craft as identity expression, makes the customer a co-creator (personalization is the entire product).<br/>
+      <strong class="copper">Secondary: Sovereign.</strong> Quiet authority through example. Elevates a category by raising standards — not by dominance, by setting the new floor.</p>
+
+      <h3>Core values (5, behavior-defined)</h3>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="num">1</div>
+          <div class="ttl">Made to outlast</div>
+          <div class="desc">Every piece passes a 4-point QC. Materials picked by lifespan, not margin.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">2</div>
+          <div class="ttl">Signed by you</div>
+          <div class="desc">Personalization is default on every product. Never ship without a name, initial, date, or coordinate engraved.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">3</div>
+          <div class="ttl">Honestly priced</div>
+          <div class="desc">Public prices, no DM-for-price, no fake "was-now" discount theater.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">4</div>
+          <div class="ttl">Craft visible</div>
+          <div class="desc">Workshop content is a content pillar, not occasional BTS. Show hands, tools, mistakes corrected.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">5</div>
+          <div class="ttl">Real brand, real people</div>
+          <div class="desc">Founder on camera, customers named in reposts, CS replies under 2 hours.</div>
+        </div>
+      </div>
+
+      <div class="hallmark">
+        <div class="micro">— PURPOSE / MISSION / VISION —</div>
+        <p><strong>Purpose:</strong> To prove that the smallest pieces of jewelry deserve the discipline of a real brand.</p>
+        <p><strong>Mission:</strong> Build the first real customized accessories brand in Egypt — signed-by-you-by-default, made to outlast trends, priced for the audience that's been waiting.</p>
+        <p><strong>Vision:</strong> NIVELLE is the brand the next generation of MENA customized-accessories shoppers grow up wearing — and the operating standard the rest of the category eventually copies.</p>
+      </div>
+
+      <h3>Behavior tests for any decision</h3>
+      <ol>
+        <li><strong>Does it earn the word "real"?</strong> (vs. theatrical, vs. hit-and-run)</li>
+        <li><strong>Does it feel signed?</strong> (specific, named, made-by-someone)</li>
+        <li><strong>Will it hold up in 5 years?</strong> (built to outlast)</li>
+      </ol>
+      <p>If 2-of-3 yes → ship. If 2-of-3 no → kill or rework.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== VERBAL ========== -->
+    <section id="verbal">
+      <span class="section-num">05 ·</span>
+      <h2>Verbal Identity</h2>
+
+      <h3>Voice dials</h3>
+      <p><strong>Crafted, not precious</strong> · <strong>Direct, not curt</strong> · <strong>Confident, not loud</strong>.</p>
+
+      <h3>What that sounds like</h3>
+      <div class="voice-pairs">
+        <div class="row">
+          <div class="cell yes"><div class="label">✓ NIVELLE says</div>"Made to outlast."</div>
+          <div class="cell no"><div class="label">✗ Never says</div>"Lasts a lifetime!"</div>
+        </div>
+        <div class="row">
+          <div class="cell yes"><div class="label">✓ NIVELLE says</div>"Yours, signed."</div>
+          <div class="cell no"><div class="label">✗ Never says</div>"Exclusively yours, queen 👑"</div>
+        </div>
+        <div class="row">
+          <div class="cell yes"><div class="label">✓ NIVELLE says</div>"Engraved in our workshop in Cairo."</div>
+          <div class="cell no"><div class="label">✗ Never says</div>"Handcrafted with love by artisans 💕"</div>
+        </div>
+        <div class="row">
+          <div class="cell yes"><div class="label">✓ NIVELLE says</div>"Free returns within 14 days."</div>
+          <div class="cell no"><div class="label">✗ Never says</div>"Our team will be delighted to assist with any inquiry."</div>
+        </div>
+        <div class="row">
+          <div class="cell yes"><div class="label">✓ NIVELLE says</div>"We picked 316L stainless because it doesn't fade."</div>
+          <div class="cell no"><div class="label">✗ Never says</div>"Premium high-grade exquisite quality stainless steel."</div>
+        </div>
+      </div>
+
+      <h3>Tagline architecture</h3>
+      <p><strong>Primary (locked):</strong> <em>Built once. Worn forever.</em></p>
+      <p><strong>Reserve:</strong> <em>Yours, signed.</em></p>
+      <p><strong>Alt (campaign use):</strong> <em>Forged for who you'll become.</em></p>
+
+      <h3>Elevator pitch (30s)</h3>
+      <div class="hallmark">
+        <p><em>NIVELLE is what happens when an operator with three years and 18,000 orders a month inside Egypt's messy customized-accessories category decides to build a real brand. Every piece is engraved or made-to-order. Stainless steel and copper today, silver when we earn it. Public prices, real warranty, same-day refunds — built once, worn forever.</em></p>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== VISUAL ========== -->
+    <section id="visual">
+      <span class="section-num">06 ·</span>
+      <h2>Visual Identity</h2>
+
+      <h3>Mood — Forged Light</h3>
+      <p class="lead">Warm metallic palette + clean editorial geometry + soft natural light + tactile macro detail. The morning light hitting a copper sheet on a workshop bench.</p>
+
+      <h3>Palette</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:#B87333;"></div>
+          <div class="info">
+            <div class="role">Primary</div>
+            <div class="name">Copper Amber</div>
+            <div class="hex">#B87333</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#8C8C8C;"></div>
+          <div class="info">
+            <div class="role">Secondary</div>
+            <div class="name">Brushed Steel</div>
+            <div class="hex">#8C8C8C</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#1A1A1A;"></div>
+          <div class="info">
+            <div class="role">Authority</div>
+            <div class="name">Ink Black</div>
+            <div class="hex">#1A1A1A</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#EFE7DA;border-bottom-color:rgba(140,140,140,0.5);"></div>
+          <div class="info">
+            <div class="role">Warmth</div>
+            <div class="name">Parchment</div>
+            <div class="hex">#EFE7DA</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#D9622D;"></div>
+          <div class="info">
+            <div class="role">Accent</div>
+            <div class="name">Ember</div>
+            <div class="hex">#D9622D</div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:13px;">Material logic: copper-amber + brushed-steel are <em>literal</em> (the actual materials). Parchment + ink + ember are <em>narrative</em> (workshop, document, fire/forge). Banned: pastel pink, mint, lavender, gradient pinks, rose-gold-glitter.</p>
+
+      <h3>Typography</h3>
+      <table>
+        <thead><tr><th>Role</th><th>Direction</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Display</td><td>Modern editorial serif (GT Sectra / Tiempos Headline / Ogg)</td><td>Heritage cue + operator credibility</td></tr>
+          <tr><td>Body</td><td>Neo-grotesque sans (Inter / Söhne / Founders Grotesk)</td><td>Modern, legible, EN-friendly</td></tr>
+          <tr><td>Numerals</td><td>Tabular figures from body family</td><td>Crisp price display</td></tr>
+          <tr><td>Workshop touch</td><td>Engraved-style condensed sans</td><td>Personalization cards + packaging only</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Logo + Motif</h3>
+      <p><strong>Wordmark + Monogram pair.</strong> Wordmark is "NIVELLE" in modulated capitals with slight letter-spacing and a custom V-E ligature. Monogram is "N" with a copper-fold inflection — diagonal stroke offset like a folded copper sheet, suggesting the letter is made <em>from</em> the material, not just printed on it.</p>
+
+      <div class="hallmark copper">
+        <div class="micro">— THE HALLMARK FRAME —</div>
+        <p>A thin double-rule engraved-style frame appearing only when something is being signed, named, or attributed. The frame mimics the metal hallmark stamp tradition — the assayed "this is real" stamp. The frame <strong>only</strong> appears when something is being signed. It <em>means</em>: "this is yours / this is real."</p>
+      </div>
+
+      <h3>AI-imagery track</h3>
+      <p>30–50 image brand-trained reference set locked before any AI generation. Every prompt opens with: <em>"Editorial product photography in the NIVELLE Forged Light style: [piece] on [surface], [light condition], [composition]. Hallmark Frame motif if personalization is shown. No human face. No pastel palette. No cursive type."</em></p>
+      <ul>
+        <li>✅ AI for hero/editorial frames, packaging visualizations, conceptual mood</li>
+        <li>❌ AI for human models wearing NIVELLE (banned)</li>
+        <li>❌ AI for product macros (real photography is more credible)</li>
+      </ul>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== PHOTOGRAPHY ========== -->
+    <section id="photo">
+      <span class="section-num">07 ·</span>
+      <h2>Photography</h2>
+      <p class="lead">Six modes. Real Egyptian casting. Workshop-real over studio-fantasy. Material truth preserved over retouched-into-perfection.</p>
+
+      <table>
+        <thead><tr><th>Mode</th><th>Purpose</th><th>Lighting</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Hero Product</strong></td><td>Definitive product shot — PDP, ads, hero web</td><td>Soft single source, 90cm softbox, warm shadows preserved</td></tr>
+          <tr><td><strong>2 · Macro Material</strong></td><td>Grain, texture, hallmark stamp, material education</td><td>Harder raking light, 30–45° from below</td></tr>
+          <tr><td><strong>3 · Lifestyle / On-Body</strong></td><td>Piece in the world, real person, unposed moment</td><td>Natural, time-of-day specific (morning soft / golden)</td></tr>
+          <tr><td><strong>4 · Editorial Story</strong></td><td>Mood, brand-as-feeling, launch campaign hero</td><td>Cinematic, Forged Light gradient (warm shadows, cool highlights)</td></tr>
+          <tr><td><strong>5 · Customer / UGC</strong></td><td>Real customers, real moments, real wear</td><td>Daylight or warm indoor, customer's own setup</td></tr>
+          <tr><td><strong>6 · AI Editorial</strong></td><td>Scale editorial frames at sprint speed</td><td>Brand-trained reference set + locked prompt grammar</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Casting</h3>
+      <p><strong>Cast:</strong> real Egyptians, mix of skin tones, mix of body types, real hands, founder + workshop team valid.<br/>
+      <strong>Don't cast:</strong> foreign or agency-default thin-pale-arm casting · "modern woman with coffee" stock register · jewelry-hand-models · anyone whose presence requires explanation.</p>
+
+      <h3>Retouching</h3>
+      <p><strong>Preserve:</strong> material grain, tool marks, real skin texture, real lighting falloff.<br/>
+      <strong>Never:</strong> smooth skin, slim bodies, lighten skin tones, replace backgrounds, generate parts of pieces that aren't there.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== CX ========== -->
+    <section id="cx">
+      <span class="section-num">08 ·</span>
+      <h2>Customer Experience</h2>
+
+      <h3>Warranty</h3>
+      <p>12 months from delivery. Covers manufacturing defects, plating failure, engraving fault, clasp failure, our personalization errors. Excludes loss, theft, accidental damage.</p>
+
+      <h3>Refund SLA — "instant" defined</h3>
+      <p>Same calendar day after issue verified. Triggers: defect confirmed via photo, our error, late delivery >7 working days, customer dissatisfaction within 14 days. In our-error cases, customer keeps the piece.</p>
+
+      <h3>Channels &amp; SLAs</h3>
+      <table>
+        <thead><tr><th>Channel</th><th>Coverage</th><th>First-response</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>WhatsApp Business</td><td>9am–10pm daily</td><td>≤30 min</td><td>≤24h</td></tr>
+          <tr><td>IG DM</td><td>9am–10pm daily</td><td>≤1 hour</td><td>≤24h</td></tr>
+          <tr><td>Email</td><td>9am–6pm Sun–Thu</td><td>≤4 working hrs</td><td>≤48h</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Above-policy authorizations (founder pre-approved)</h3>
+      <ul>
+        <li>Same-day refund up to 800 EGP per case without escalation</li>
+        <li>Replace + let customer keep original on any our-error case</li>
+        <li>Upgrade shipping to expedited at our cost when date-sensitive</li>
+        <li>Hand-written apology card on visibly-disappointed cases</li>
+      </ul>
+
+      <h3>Complaint-handling principles (5)</h3>
+      <ol>
+        <li><strong>Acknowledge before resolve.</strong> "That's not the experience we want you to have."</li>
+        <li><strong>Default to over-refund.</strong> The unit cost is cheaper than the public complaint.</li>
+        <li><strong>Never use "policy" / "terms" / "as per our" in a first reply.</strong> Lead with the human resolution.</li>
+        <li><strong>De-escalate publicly, resolve privately.</strong> One warm public reply, then move to DM.</li>
+        <li><strong>Document every complaint</strong> with trigger, response, resolution, root cause.</li>
+      </ol>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== CONTENT ========== -->
+    <section id="content">
+      <span class="section-num">09 ·</span>
+      <h2>Content &amp; Social</h2>
+
+      <h3>Five content pillars</h3>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="num">1</div>
+          <div class="ttl">Crafted Object</div>
+          <div class="desc">Macro shots, editorial frames, material studies. 12–16/mo.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">2</div>
+          <div class="ttl">Customer Story</div>
+          <div class="desc">UGC, real names, real moments. 8–10/mo.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">3</div>
+          <div class="ttl">Workshop Lens</div>
+          <div class="desc">Founder + team, BTS, transparency. 6–8/mo.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">4</div>
+          <div class="ttl">Personalize It</div>
+          <div class="desc">Configurator demos, engraving stories. 6–8/mo.</div>
+        </div>
+        <div class="pillar">
+          <div class="num">5</div>
+          <div class="ttl">Earned Education</div>
+          <div class="desc">Materials, care, "why this not that." 4–6/mo.</div>
+        </div>
+      </div>
+
+      <h3>3-act phasing</h3>
+      <table>
+        <thead><tr><th>Act</th><th>Window</th><th>Pillar emphasis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1 · Pre-launch tease</strong></td><td>Months -3 → 0</td><td>Workshop Lens · Earned Education · Crafted Object (silhouettes)</td></tr>
+          <tr><td><strong>2 · Launch ignition</strong></td><td>Month 0 + 60 days</td><td>Crafted Object (full reveals) · Customer Story · Personalize It</td></tr>
+          <tr><td><strong>3 · Outcome-elastic scaling</strong></td><td>Month 1+</td><td>All five rotate; Customer Story grows fastest</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Grid rotation rule</h3>
+      <p>3-post pattern: Editorial frame → Macro detail → Customer/lifestyle. Repeat. Reels and carousels insert without breaking the rhythm.</p>
+
+      <h3>Cadence</h3>
+      <p>IG: 4–5 feed/wk + 8–12 stories/wk + 3–4 Reels/wk. TikTok: 4–6 reels/wk. Pinterest: 8–12 pins/wk.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== MEDIA ========== -->
+    <section id="media">
+      <span class="section-num">10 ·</span>
+      <h2>Media &amp; Advertising</h2>
+
+      <h3>Six ad concept templates</h3>
+      <ol>
+        <li><strong>The 9-day piece</strong> — process compression from raw rod to finished piece.</li>
+        <li><strong>Founder address: the messy version</strong> — operator-narrative origin film.</li>
+        <li><strong>The configurator demo</strong> — screen-recording with founder voiceover.</li>
+        <li><strong>Wear it for 30 days</strong> — plating durability proof.</li>
+        <li><strong>Three customers, three engravings</strong> — personalization activation.</li>
+        <li><strong>What we don't make</strong> — counter-cliché.</li>
+      </ol>
+
+      <h3>Banned moves</h3>
+      <ul>
+        <li>"Treat yourself queen 👑" or any crown / queen / princess copy</li>
+        <li>"Limited edition / drops / collab" (no artificial scarcity)</li>
+        <li>"DM for price" framing</li>
+        <li>Pastel-pink-or-cream gradient backgrounds</li>
+        <li>Cursive English-script display fonts</li>
+        <li>Bridal-coded gift-box flat-lays</li>
+        <li>Discount theater ("WAS 1,200 NOW 600!")</li>
+        <li>Stock-music acoustic-guitar lifestyle vibe</li>
+      </ul>
+
+      <h3>Proof-density rule</h3>
+      <p>Every ad must show ≥1 of: real workshop · real customer wearing piece · real macro showing material grain · real warranty mention · real customer name engraved. Generic stock-style ads dilute the brand's hard-won credibility.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== CREATOR ========== -->
+    <section id="creator">
+      <span class="section-num">11 ·</span>
+      <h2>Influencer &amp; Creator</h2>
+
+      <h3>Tier mix</h3>
+      <table>
+        <thead><tr><th>Tier</th><th>Followers</th><th>Compensation</th><th>Volume / quarter</th></tr></thead>
+        <tbody>
+          <tr><td>Seed</td><td>5–30k</td><td>1 piece gifted, no fee</td><td>30–50 sends</td></tr>
+          <tr><td>Mid</td><td>30–150k</td><td>1 piece + 1.5–6k EGP</td><td>8–15 partnerships</td></tr>
+          <tr><td>Hero</td><td>150k+</td><td>1 piece + 8–25k EGP + custom story</td><td>1–3 partnerships</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:13px;">Quarterly mix ~70% Seed / 25% Mid / 5% Hero.</p>
+
+      <h3>Twelve scroll-stop video frameworks</h3>
+      <p>Day-1-Day-30 · Coordinate engraving reveal · The remake · Workshop visit · Three sisters three engravings · Quiet unboxing · What I engraved · Stack with me · Gift-giver POV · Founder cameo · 9-day timelapse · I returned it but tried again.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== UGC ========== -->
+    <section id="ugc">
+      <span class="section-num">12 ·</span>
+      <h2>UGC &amp; Community</h2>
+
+      <h3>The proof-wall — "The Hallmark Wall"</h3>
+      <p>NIVELLE's customer-evidence concept, named to tie back to the Hallmark Frame motif.</p>
+      <ul>
+        <li>IG Highlight pinned at top of profile</li>
+        <li>Web page <code>/wall</code> with paginated grid of every customer feature</li>
+        <li>Workshop physical wall — every customer named on a card</li>
+        <li>Quarterly printed zine sent to top customers (post-validation)</li>
+      </ul>
+
+      <h3>Permission protocol</h3>
+      <p>NIVELLE always asks before reposting, even when tagged. Standard DM: <em>"Hey [name] — we love this. Can we share it on @nivelle? Full credit to you. We'll caption with your first name + your engraving story unless you'd like us to do something different. Reply 'yes' here for permission."</em></p>
+
+      <h3>Hashtag system</h3>
+      <p>Branded primary <code>#NIVELLEsigned</code>. Branded secondary <code>#TheHallmarkWall</code>. No category-wide hashtag claims.</p>
+
+      <h3>Ambassador-light tier</h3>
+      <p>After 3 purchases or 1 high-engagement UGC post, customer joins private "Hallmark Circle" WhatsApp group: early access, founder DM line, quarterly free piece for top contributors. No contract, no posting requirement.</p>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== WEB ========== -->
+    <section id="web">
+      <span class="section-num">13 ·</span>
+      <h2>Website</h2>
+
+      <h3>Trust-first principles</h3>
+      <ol>
+        <li><strong>Proof before promise.</strong> Warranty + refund + workshop visible above the fold on every PDP.</li>
+        <li><strong>Public price, no DM-for-price.</strong></li>
+        <li><strong>Personalization is the hero interaction.</strong> Configurator dominant on every PDP — never buried.</li>
+        <li><strong>Operator visible.</strong> "Finished by" badge per PDP linking to workshop team.</li>
+        <li><strong>Returns and refunds in plain language</strong>, never legal.</li>
+        <li><strong>Mobile-first, mobile-perfect.</strong> 70%+ of Egyptian DTC traffic is mobile.</li>
+      </ol>
+
+      <h3>Page archetypes</h3>
+      <p>Home · Collection · PDP (configurator hero) · Personalization flow / Cart · Warranty · Refund/Return · About · Contact · FAQ · Order tracking.</p>
+
+      <h3>Performance bars</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td class="tabular">LCP on 4G mobile</td><td class="tabular">&lt; 2.5s</td></tr>
+          <tr><td class="tabular">CLS</td><td class="tabular">&lt; 0.1</td></tr>
+          <tr><td class="tabular">INP</td><td class="tabular">&lt; 200ms</td></tr>
+          <tr><td class="tabular">Page weight per PDP</td><td class="tabular">&lt; 1.5 MB</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== LAUNCH ========== -->
+    <section id="launch">
+      <span class="section-num">14 ·</span>
+      <h2>Launch Playbook</h2>
+
+      <h3>Three-act framework</h3>
+      <table>
+        <thead><tr><th>Act</th><th>Window</th><th>Goal</th><th>Budget</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>1 · Pre-launch tease</strong></td>
+            <td>Months -3 → 0</td>
+            <td>Build audience equity + content bank + opt-in list</td>
+            <td>200,000 EGP content sprint</td>
+          </tr>
+          <tr>
+            <td><strong>2 · Launch ignition</strong></td>
+            <td>Month 0 + 60 days</td>
+            <td>Convert built audience to first sales wave</td>
+            <td>Light paid layer enters</td>
+          </tr>
+          <tr>
+            <td><strong>3 · Outcome-elastic scaling</strong></td>
+            <td>Month 1 onward</td>
+            <td>Sustain organic; amplify what works</td>
+            <td>T-tier paid framework</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>T-tier paid framework</h3>
+      <table>
+        <thead><tr><th>Tier</th><th>Spend / month</th><th>Enter when</th><th>Exit when</th></tr></thead>
+        <tbody>
+          <tr><td><strong>T0 — Test</strong></td><td class="tabular">15,000 EGP</td><td>Default month 1</td><td>ROAS &lt; 1.5 = stop · ≥ 3.0 = T1</td></tr>
+          <tr><td><strong>T1 — Scale (2X)</strong></td><td class="tabular">30,000 EGP</td><td>T0 ROAS ≥ 3.0 / 14d</td><td>&lt; 2.0 = back · ≥ 3.5 = T2</td></tr>
+          <tr><td><strong>T2 — Press (5X)</strong></td><td class="tabular">75,000 EGP</td><td>T1 ROAS ≥ 3.5 / 14d</td><td>&lt; 2.5 = back · ≥ 4.0 = T3</td></tr>
+          <tr><td><strong>T3 — Press the gas (10X)</strong></td><td class="tabular">150,000 EGP</td><td>T2 ROAS ≥ 4.0 + production OK</td><td>&lt; 3.0 = back · sustained = compounding</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="font-size:13px;">Operating principle: never escalate a tier until production capacity confirms it can fulfill at the new volume without degrading lead time.</p>
+
+      <h3>Three flagship campaigns</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="cardtag">CAMPAIGN · 01</div>
+          <h4>The Operator</h4>
+          <p>Launch hero, Act 2 day 0. Founder-led origin film. <em>"For three years, I ran the messy version of this category."</em></p>
+        </div>
+        <div class="card">
+          <div class="cardtag">CAMPAIGN · 02</div>
+          <h4>Sign Yours</h4>
+          <p>Personalization activation. Three customers, three engravings, three reasons. <em>"What would you put on it?"</em></p>
+        </div>
+        <div class="card">
+          <div class="cardtag">CAMPAIGN · 03</div>
+          <h4>The 9-Day Piece</h4>
+          <p>Sustaining campaign. Document one piece from raw rod to wrist. Sunday-morning workshop livestreams.</p>
+        </div>
+      </div>
+
+      <h3>Year-1 success criteria</h3>
+      <ul>
+        <li><strong class="tabular">8,000</strong> paying customers</li>
+        <li><strong class="tabular">1.6M EGP/month</strong> revenue run-rate</li>
+        <li><strong class="tabular">35%</strong> repeat-purchase rate by month 6</li>
+        <li><strong class="tabular">&lt; 250 EGP</strong> blended CAC</li>
+        <li>Category mind-share = "the Egyptian customized accessories brand"</li>
+      </ul>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== OPERATING ========== -->
+    <section id="operating">
+      <span class="section-num">15 ·</span>
+      <h2>Operating Contract</h2>
+
+      <table>
+        <tbody>
+          <tr><th style="width:30%;">Currency</th><td>EGP only — no USD anywhere</td></tr>
+          <tr><th>Language</th><td>English only</td></tr>
+          <tr><th>Geography</th><td>Egypt only</td></tr>
+          <tr><th>Cadence</th><td>Real-time, terse</td></tr>
+          <tr><th>Pushback dial</th><td>3 / 5 — push when there's a real reason</td></tr>
+          <tr><th>Decisions</th><td>Solo (Founder is sole approver)</td></tr>
+          <tr><th>Competitor naming</th><td>Direct, named in docs</td></tr>
+          <tr><th>Content sprint budget</th><td>200k EGP / 3 months / UGC + influencers + AI photoshoots</td></tr>
+          <tr><th>Paid ads budget</th><td>Outcome-elastic, T-tier framework, max 150k EGP/month at T3</td></tr>
+          <tr><th>Production funding</th><td>Separate from marketing (justunques cash flow)</td></tr>
+          <tr><th>Existing brand relationship</th><td>Separate, alongside (not migration)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- ========== 10-YEAR DEFENSE ========== -->
+    <section id="defense">
+      <span class="section-num">16 ·</span>
+      <h2>The 10-Year Defense</h2>
+
+      <div class="hallmark copper">
+        <div class="micro">— THE LINE THAT SURVIVES EVERY REBRAND —</div>
+        <blockquote>NIVELLE is what happens when a category that's been a hit-and-run gets a real brand.</blockquote>
+      </div>
+
+      <p>This sentence guides every future decision. If a new feature, campaign, partnership, expansion, hire, or product doesn't reinforce this — kill it.</p>
+
+      <p>Every brand decision passes through three behavior tests:</p>
+      <ol>
+        <li>Does it earn the word <strong>"real"</strong>?</li>
+        <li>Does it feel <strong>signed</strong>?</li>
+        <li>Will it hold up in <strong>5 years</strong>?</li>
+      </ol>
+      <p>If two-of-three say yes — ship. If two-of-three say no — kill or rework. That's the brand. Carry it.</p>
+    </section>
+
+    <div class="divider-stamp">CLAUDE DESIGN HANDOFF</div>
+
+    <!-- ========== CLAUDE DESIGN MEGA-PROMPT ========== -->
+    <section id="claude-design-prompt">
+      <span class="section-num">17 ·</span>
+      <h2>Claude Design Mega-Prompt</h2>
+      <p class="lead">Paste-ready into <code>https://claude.ai/design</code>. Self-contained — no context outside this prompt is needed.</p>
+
+      <div class="megaprompt">
+        <div class="megaprompt-head">
+          <div>
+            <div class="mp-label">— PHASE 20 OUTPUT · PASTE-READY —</div>
+            <h2>NIVELLE <span class="accent">Design Brief</span></h2>
+          </div>
+          <button class="copy-btn" id="copyPromptBtn" type="button" aria-label="Copy mega-prompt to clipboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="copy-btn-label">Copy full prompt</span>
+          </button>
+        </div>
+        <p class="instructions">Click <strong>Copy full prompt</strong>, paste the entire block into Claude Design, then iterate per the protocol in <code>handoff/20-iteration-protocol.md</code>. Approve only when every acceptance criterion reads TRUE <em>and</em> the gut-check ("this could only be us") returns yes.</p>
+        <pre class="prompt-box" id="promptContent">====================================================================
+CLAUDE DESIGN BRIEF — NIVELLE
+Version: 1.0   |   Source of truth: BRAND-MANUAL.md v1.0
+====================================================================
+
+ROLE
+You are a senior brand designer + art director. You will design a
+complete visual identity system for NIVELLE across logo, palette,
+typography, iconography, packaging, web UI, app UI, and social
+templates. You will iterate continuously until ALL acceptance
+criteria below are met.
+
+====================================================================
+BRAND DNA (locked — do not reinterpret)
+====================================================================
+
+NIVELLE is an Egyptian customized accessories brand. Stainless steel
+and copper at launch; silver staged for Phase 2 expansion. Founded by
+an operator with 3 years and 18,000 orders/month inside the unbranded
+version of this category.
+
+THE 10-YEAR SENTENCE
+NIVELLE is what happens when a category that's been a hit-and-run
+gets a real brand.
+
+THE "ONLY" STATEMENT
+NIVELLE is the only Egyptian customized accessories brand built as a
+real, branded experience — operator-led, transparently priced, signed
+by the customer — in a category where everyone else operates as a
+hit-and-run store.
+
+ARCHETYPE
+Primary: Creator (makes real things, treats craft as identity, customer
+is co-creator through personalization).
+Secondary: Sovereign (quiet authority, elevates a category by raising
+its standards).
+
+CORE VALUES (5)
+1. Made to outlast — built quality &gt; marketing quality
+2. Signed by you — personalization is the floor, not the upsell
+3. Honestly priced — no inflated luxury markup, no race-to-bottom
+4. Craft visible — show hands, tools, real workshop
+5. Real brand, real people — anti hit-and-run posture in everything
+
+VOICE DIALS
+- Crafted, not precious
+- Direct, not curt
+- Confident, not loud
+
+BRAND MANTRA (internal)
+Forged. Personal. Permanent.
+
+POSITIONING SUMMARY
+The first real, branded, ad-scalable customized stainless+copper
+accessories house in Egypt. Built by an operator who's spent 3 years
+in the messy version of this category. Silver coming when results
+earn it.
+
+AUDIENCE PRIMARY
+Egyptian, 18–35, urban (Cairo, Alexandria, Mansoura, Tanta).
+Mid-mass aspirational. Brand-aware but value-conscious. EGP avg piece
+price 450–600. English-comfortable, mall-shopper register
+(H&amp;M / Bershka / Stradivarius adjacent), social-media-native.
+Personas: Layla (self-gifter, 26) · Omar (anniversary gifter, 30) ·
+Yasmine (curator, 22).
+
+MATERIALS STORY (must be designed, not just stated)
+- Hero materials: STAINLESS STEEL (316L, hypoallergenic) and COPPER
+  (99.9%) as co-leads.
+- Silver is FUTURE-STATE — visually nodded to (e.g., as a roadmap
+  thread) but not visually centered.
+- Materials carry meaning: stainless = permanence/discipline,
+  copper = warmth/handmade-craft.
+
+SERVICE-BRAND DIFFERENTIATORS (must be designed, not legalized)
+- Real warranty (12 months)
+- Same-day refunds (instant)
+- Personalization-by-default (every piece signed)
+- Operator-led narrative (founder visible, workshop visible)
+
+Each of these MUST have at least one first-class designed surface —
+NOT relegated to a legal page or footer link.
+
+====================================================================
+VISUAL DIRECTION (locked from Phase 9)
+====================================================================
+
+MOOD: "FORGED LIGHT"
+Warm metallic palette + clean editorial geometry + soft natural light
++ tactile macro detail. The morning light hitting a copper sheet on a
+workshop bench; the moment a maker steps back to look at a finished
+piece. Workshop-real, not studio-fantasy.
+
+PALETTE LOGIC
+- Primary       Copper Amber  #B87333  (hero accent, used sparingly)
+- Secondary     Brushed Steel #8C8C8C  (surfaces, dividers, neutrals)
+- Authority     Ink Black     #1A1A1A  (type, deep contrast, packaging)
+- Warmth        Parchment     #EFE7DA  (backgrounds, breathing room)
+- Accent        Ember         #D9622D  (CTAs, highlights, success states)
+
+Material logic: copper-amber and brushed-steel are LITERAL (the actual
+materials). Parchment + ink + ember are NARRATIVE (workshop, document,
+fire/forge). Accessibility: ink-on-parchment passes WCAG AA at body
+sizes. Copper is large-display only — never small body text.
+
+ANTI-PALETTE (banned)
+Pastel pink, mint, lavender, gradient pinks, rose-gold-glitter. These
+read as the category-default the brand is escaping.
+
+TYPOGRAPHY LOGIC
+- Display: a modern editorial serif (e.g., GT Sectra, Tiempos Headline,
+  Ogg). Heritage cue + operator credibility. NOT a bookish serif.
+- Body: a neo-grotesque sans (Inter, Söhne, Founders Grotesk). Modern,
+  legible, EN-friendly across web/app/email.
+- Numerals (prices): tabular figures from the body family.
+- Workshop touch (limited): an engraved-style condensed sans (Roobert,
+  NB Architekt). Only on personalization cards, packaging hallmark
+  moments, and engraved-replica content. Never body copy.
+
+Type scale (web): 64 / 48 / 32 / 24 / 18 / 16 / 14 / 12.
+Mobile rescales: 48 / 36 / 24 / 20 / 16 / 14.
+
+LOGO LOGIC
+- Wordmark + monogram pair.
+- Wordmark "NIVELLE" in modulated capitals, slight letter-spacing,
+  one custom ligature on the V-E pairing. Editorial-serif derivation
+  (NOT generic sans) — tight, modern, ownable.
+- Monogram "N" with a copper-fold inflection: the diagonal stroke is
+  offset like a folded copper sheet, suggesting that the letter is
+  made FROM the material, not just printed on it.
+- Tagline lockup: "Built once. Worn forever." sets one line below
+  wordmark in body sans, smaller, optional.
+
+MOTIF — THE HALLMARK FRAME
+A thin double-rule engraved-style frame that appears around
+personalized content: packaging cards, configurator confirmations, ad
+layouts when announcing a piece, social-feed posts featuring a customer.
+The frame mimics the metal hallmark stamp tradition (the assayed
+"this is real" stamp) — ties to the personalization thesis, becomes
+a recognizable repeat element across surfaces. The frame ONLY appears
+when something is being signed, named, or attributed. It MEANS:
+"this is yours, this is real."
+
+PHOTOGRAPHY STYLE (summarized)
+Six modes: Hero Product · Macro Material/Craft · Lifestyle/On-Body ·
+Editorial Story · Customer/UGC · AI Editorial.
+Real Egyptian casting (18–35, full skin-tone range), natural light,
+warm shadows, cool highlights, real workshop surfaces, real material
+truth (tool marks preserved, no smoothing).
+
+====================================================================
+DELIVERABLES — DESIGN ALL OF THIS
+====================================================================
+
+1. LOGO SYSTEM
+   - Primary wordmark
+   - Horizontal lockup
+   - Stacked lockup
+   - Monogram (the copper-fold N)
+   - Favicon (32×32 monogram)
+   - App icon (1024×1024 monogram)
+   - Wordmark with tagline lockup
+   - All variants on light background and dark background
+
+2. COLOR PALETTE SYSTEM
+   - Hex / RGB / CMYK / Pantone-suggest for each of the 5 colors
+   - Primary + Secondary + Authority + Warmth + Accent specified above
+   - Accessibility notes: which combinations pass WCAG AA, which only
+     pass at large display, which fail
+   - Tints/shades scale per primary (copper amber: 100/300/500/700/900)
+
+3. TYPOGRAPHY SYSTEM
+   - Display face (modern editorial serif) — primary, italic, regular
+   - Body face (neo-grotesque sans) — regular, medium, bold
+   - Workshop-touch face (engraved-style condensed sans) — limited use
+   - Fallback web stacks for each
+   - Type scale (display + body sizes for web + mobile)
+   - Number formatting rules (tabular figures for prices)
+
+4. ICONOGRAPHY STARTER SET (24 line icons, 24px grid)
+   - Configurator icons: engraving-input, length-picker, material-picker,
+     mockup-preview, approve-mockup
+   - Trust icons: warranty, refund, workshop, hand-finished
+   - Commerce icons: cart, account, search, filter
+   - Communication icons: WhatsApp, IG-DM, email, phone
+   - Care icons: clean, store, polish
+   - Status icons: queued, in-workshop, engraving, QC, shipped, delivered
+
+5. PACKAGING SYSTEM
+   - Outer box (ink-black coated board, blind-debossed monogram)
+   - Inner sleeve (parchment paper, Hallmark Frame layout for
+     personalization details)
+   - Dust pouch (parchment cream cotton, monogram woven in copper thread)
+   - Hangtag (parchment, hallmark-stamped, QR linking to "made on" page)
+   - Warranty card (parchment, copper-rule frame, warranty as paragraph
+     not legalese)
+   - Personalization-inscription card (engraving restated in
+     engraved-style condensed sans)
+   - Thank-you / founder note card (handwritten-style or typed,
+     signed by founder)
+   - Refund-receipt card (only included if refund issued — designed,
+     not transactional: "Sorry. Here's what we're doing differently.")
+   - Care card (parchment, two-sentence care guide)
+
+6. WEB UI — DESKTOP + MOBILE
+   - Home (hero + thesis paragraph + featured pieces + customer story
+     carousel + workshop video embed + how-it-works + Hallmark Wall
+     sneak)
+   - Collection (filter rail + product grid)
+   - Product detail page / PDP (gallery + configurator HERO + trust
+     badge + warranty card + refund-promise block + material story +
+     "finished by" badge + reviews + FAQ + care)
+   - Personalization configurator (the hero interaction — visual
+     material/length/engraving pickers, live preview, mockup approval
+     gate)
+   - Cart + checkout (engraving restated, delivery ETA, COD option)
+   - Account (orders, tracking, warranty registration auto-filed)
+   - Warranty page (warranty as paragraph + 5Q FAQ + WhatsApp CTA)
+   - Refund / return page (process in 3 steps, plain language)
+   - About page (founder note long-form + workshop team + materials
+     story + transparent roadmap including silver-coming-later + the
+     5 values)
+   - FAQ page (categorized + searchable)
+   - Contact page (WhatsApp button primary)
+   - Order tracking page (live status: queued → workshop → engraving
+     → QC → shipped + pre-ship-photo placeholder)
+
+7. APP UI — same screen set, mobile-native iOS/Android patterns
+
+8. SOCIAL TEMPLATES
+   - 4 IG post styles: Editorial frame · Macro detail · Customer feature
+     · Caption-only
+   - 2 IG story styles: Workshop POV · Pre-ship photo
+   - 2 Reel cover styles: Workshop Lens · Customer Story
+   - 1 Carousel template: Earned Education (6-card explainer)
+   - 1 Quote-card template: customer testimonial / founder line
+
+9. EMAIL TEMPLATES
+   - Order confirmation
+   - Mockup approval request
+   - Workshop entry update
+   - Pre-ship photo
+   - Shipped + tracking
+   - Delivered + care card recap
+   - Day-14 check-in
+   - Day-30 founder note
+   - Day-365 anniversary
+   - Refund issued (designed apology)
+   - Warranty registered (passive)
+
+10. PRINT
+    - Business card
+    - Letterhead
+    - Invoice / receipt
+    - Gift note (parchment, Hallmark Frame, blank for handwriting)
+    - Press kit cover
+    - Stationery set (envelopes, notepads if applicable)
+
+11. AD TEMPLATES
+    - 3 static feed templates (1:1 + 4:5 + 9:16 stories)
+    - 2 story/reel templates (9:16 with title-card, body-card,
+      CTA-card sequencing)
+    - 1 YouTube pre-roll endcard (16:9 with logo + tagline + URL)
+
+12. CS SURFACES
+    - WhatsApp Business profile assets (cover, profile, away-message
+      visual)
+    - IG DM auto-reply card
+    - Refund-confirmation visual (designed apology, not transactional)
+    - Warranty-claim-acknowledged visual
+
+====================================================================
+ACCEPTANCE CRITERIA (iteration loop runs until ALL are TRUE)
+====================================================================
+
+[ ] Wordmark legible at 16px AND looks luxurious at 320px
+[ ] Monogram (the copper-fold N) reads as "made FROM the material"
+    not just "letter on background"
+[ ] Palette passes WCAG AA on all primary text/background combos
+    used for body copy
+[ ] Typography hierarchy survives both small (mobile) and large (hero)
+[ ] Material story is visible in the palette without being literal-cheap
+    (copper-amber present but disciplined; brushed-steel earns its
+    presence)
+[ ] System feels like ONE BRAND across all 12 deliverable groups
+[ ] Service differentiators (warranty/refund/support/personalization)
+    each have at least one first-class designed surface — not
+    relegated to legal
+[ ] At least 2 unique design devices (Hallmark Frame motif, copper-fold
+    monogram, plus optional third) recur across deliverables and could
+    be recognized in the wild without the logo
+[ ] Workshop-real photography style applied where appropriate; never
+    studio-fantasy stock-image register
+[ ] Configurator UI (PDP hero) is the dominant element, never buried
+[ ] Founder-on-camera or founder-narrative visible somewhere in the
+    web/app system
+[ ] Mobile-first: every screen designed at 360–414px first
+[ ] No banned visual moves present (no pastel pinks, no cursive
+    scripts, no queen iconography, no bridal flat-lays, no drop-
+    shadowed text-on-image, no "modern woman with coffee" stock register)
+[ ] Founder review: "this could only be us" — yes / no
+
+====================================================================
+ITERATION PROTOCOL
+====================================================================
+
+After each design pass, you will:
+
+1. Self-audit against the acceptance criteria above, marking each as
+   TRUE/FALSE with a one-line justification.
+
+2. List the 3 weakest elements of the current iteration and propose
+   specific fixes.
+
+3. Generate the next iteration with those fixes applied.
+
+4. Repeat until all acceptance criteria are TRUE and the founder
+   confirms the system.
+
+5. NEVER stop on "good enough." Stop only on "all green AND founder
+   confirms."
+
+Begin with Iteration 1: logo direction (3 routes — wordmark+monogram
+variations exploring different copper-fold inflections), then converge
+on one and expand into the full system.
+
+====================================================================
+CONSTRAINTS
+====================================================================
+
+DO NOT produce work that imitates:
+- Generic Egyptian IG accessories accounts (hit-and-run register)
+- Pastel-cute Egyptian DTC accessories aesthetic
+- Coachella-festival-coded mall accessory brands
+- Bridal-jewelry counter advertising
+- Pandora-style charm-led merchandising
+- Cartier / Tiffany / Bulgari premium luxury jewelry register
+
+DO NOT lean on category clichés:
+- Cursive English-script display fonts
+- "Queen" / "Princess" / crown iconography
+- Pastel pink / cream / rose-gold-glitter palettes
+- Bridal-coded white-and-cream flat-lays
+- Drop-shadowed text-on-image
+- Gradient pinks
+- Excessive emoji in design copy
+- "DM for price" framing in any layout
+- "Limited edition" / "exclusive" / "VIP" overlays
+- Stock-photo hands-and-coffee imagery
+
+PERSONALIZATION IS A BRAND PILLAR — show it as a designed surface in
+the configurator UI, packaging, ad templates, and social posts. It is
+NOT a checkbox feature.
+
+WARRANTY + INSTANT REFUNDS — design these as first-class brand
+artifacts, not legal afterthoughts. They appear visibly in PDP,
+packaging, ads, and CS surfaces.
+
+EGP IS THE ONLY CURRENCY. No USD references anywhere — not in
+parentheses, not in conversions, not in display.
+
+MATERIALS HONESTY — copper looks like copper (warm amber, not
+rose-gold-pink). Stainless looks like stainless (cool brushed grey,
+not chrome-mirror-shine). Don't beautify the materials beyond truth.
+
+FOUNDER VOICE — the brand's communication system reflects the
+founder's actual voice: terse, direct, confident, never preening,
+never fawning.
+
+====================================================================
+START
+====================================================================
+
+Begin with Iteration 1.
+
+Step 1 — Show 3 logo routes:
+  Route A: Wordmark + monogram, copper-fold inflection on monogram's
+    diagonal stroke as a single visible "fold."
+  Route B: Wordmark + monogram, copper-fold as a more abstract
+    geometric break in the letterform.
+  Route C: Wordmark + monogram, copper-fold rendered as a near-
+    invisible texture you only see on close inspection.
+
+For each route, include:
+- The wordmark in the chosen serif (display)
+- The monogram standalone
+- The horizontal lockup (wordmark + monogram)
+- The lockup with tagline ("Built once. Worn forever.")
+
+Then self-audit and propose Iteration 2 converging on one route +
+adding palette swatches + typography pairings.
+
+Begin.
+
+====================================================================
+END OF BRIEF
+====================================================================</pre>
+      </div>
+
+      <h3>How to use it</h3>
+      <ol>
+        <li>Click <strong>Copy full prompt</strong> above. The full mega-prompt is now on your clipboard.</li>
+        <li>Open <code>https://claude.ai/design</code> in a new tab.</li>
+        <li>Paste the prompt into the chat. Send.</li>
+        <li>Claude Design will produce Iteration 1 — three logo routes.</li>
+        <li>Use the iteration protocol (in <code>handoff/20-iteration-protocol.md</code>) to give feedback and converge.</li>
+        <li>After visual identity is locked, run through the asset checklist in <code>handoff/21-asset-checklist.md</code>.</li>
+        <li>Approve only when every acceptance criterion reads TRUE <em>and</em> the gut-check answer ("this could only be us") returns yes.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast" role="status" aria-live="polite">Mega-prompt copied to clipboard.</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="micro">— END OF MANUAL —</div>
+  <p><strong>NIVELLE</strong> · Brand Manual v1.0 · Compiled from Phases 0–18 of the Brand Genesis Loop.</p>
+  <p class="muted">Built once. Worn forever.</p>
+</footer>
+
+<script>
+(function() {
+  const btn = document.getElementById('copyPromptBtn');
+  const promptEl = document.getElementById('promptContent');
+  const toast = document.getElementById('toast');
+  const label = btn.querySelector('.copy-btn-label');
+  const originalLabel = label.textContent;
+
+  function showToast(message, success) {
+    toast.textContent = message;
+    toast.style.borderColor = success ? '#5a7a4f' : '#D9622D';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  async function copyPrompt() {
+    const text = promptEl.textContent;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Legacy fallback for non-secure contexts
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.classList.add('copied');
+      label.textContent = '✓ Copied';
+      showToast('Mega-prompt copied. Paste into claude.ai/design.', true);
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        label.textContent = originalLabel;
+      }, 2400);
+    } catch (err) {
+      console.error('Copy failed:', err);
+      showToast('Copy failed — select the text manually.', false);
+    }
+  }
+
+  btn.addEventListener('click', copyPrompt);
+
+  // Cmd/Ctrl-K = jump to design prompt section
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.getElementById('claude-design-prompt').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
